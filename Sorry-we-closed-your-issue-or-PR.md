@@ -1,6 +1,6 @@
 We recently (October 2022) merged the CSS branch of Textual.
 
-The was such a large update, that most issues for the `0.1.x` branch are probably already addressed in this new version. Which is why we are closing this issue.
+The was such a large update, that most issues for the `0.1.x` branch are probably already addressed in this new version. Which is why we are closing this issue or PR.
 
 If it is still a problem in the CSS branch, feel free to re-open the issue (or a new issue).
 
