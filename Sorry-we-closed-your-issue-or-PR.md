@@ -1,0 +1,1 @@
+https://github.com/Textualize/textual/wiki/Sorry-we-closed-your-issue
