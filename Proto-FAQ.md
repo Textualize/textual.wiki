@@ -7,3 +7,7 @@ Note: when things are added to the official docs/FAQ, they will be removed from 
 ## The demo/examples/my app doesn't look great
 
 Document the minimal requirements for terminals, also mention useful settings for `TERM` (set to `xterm-256color`, etc) and `COLORTERM` (set to `truecolor`, etc).
+
+## How do I pass arguments to my app?
+
+Assuming that https://github.com/Textualize/textual/issues/1030 might become a FAQ: override `App.__init__`.
