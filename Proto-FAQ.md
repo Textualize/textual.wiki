@@ -25,3 +25,7 @@ Screen {
     align: center middle;
 }
 ```
+
+## Scrolling seems super slow and jumpy!
+
+Are you on macOS, in iTerm2? Turn off ligatures.
