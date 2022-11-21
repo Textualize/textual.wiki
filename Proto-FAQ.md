@@ -15,3 +15,13 @@ Assuming that https://github.com/Textualize/textual/issues/1030 might become a F
 ## What's the best terminal to use on FooOS?
 
 While we don't recommend a specific terminal on any particular OS (okay fine perhaps we do on Windows), here (not here, but this is what w'd do) is a table of known terminals by OS and what they support, with any tweaks best made...
+
+## How do I centre a control on the screen?
+
+Remember you need to `align` on the container of the things you want centred.
+
+```scss
+Screen {
+    align: center middle;
+}
+```
