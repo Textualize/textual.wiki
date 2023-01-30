@@ -229,3 +229,11 @@ Do so here, without any problem!
  Keep it homogenous in the same list/document.
 
  - Use `sass` for Textual CSS code blocks.
+
+
+# References
+
+ - mkdocstrings plugin (https://mkdocstrings.github.io) and especially the Python handler (https://mkdocstrings.github.io/python/) for it;
+ - griffe (https://mkdocstrings.github.io/griffe/) on top of which mkdocstrings/Python builds;
+ - napoleon (https://sphinxcontrib-napoleon.readthedocs.io/en/latest/index.html) on top of which griffe builds;
+ - Google style guide for comments and docstrings (https://google.github.io/styleguide/pyguide.html#38-comments-and-docstrings)
