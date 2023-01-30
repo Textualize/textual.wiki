@@ -16,9 +16,11 @@ Above all, use your best judgement and don't be afraid to “go against” these
 
  - Docstrings are always _under_ what they are documenting, regardless of whether you are documenting a class or a variable.
 
+
 ## Special sections
 
 The plugin `mkdocstrings` recognises some special sections, depending on the style we use for our docstrings (Google style) and depending on the context (are we documenting a class attribute? A function? A property?).
+
 
 ### `Args`
 
@@ -37,6 +39,7 @@ def my_function(x: int, b: bool) -> int:
         b: A super useful Boolean.
     """
 ```
+
 
 ### `Attributes`
 
@@ -61,6 +64,91 @@ class MyClass:
         self.attr1 = True
         self.attr2: int = 42  # The explicit type hint here is for `Attributes` to pick it up.
 ```
+
+
+### `Examples`
+
+Special section to write down usage examples.
+Only useful when the examples you want to write out make sense in a REPL session.
+
+**Example**:
+
+```py
+def add_with_a_twist(a: int, b: int) -> int:
+    """Adds two integers with a twist.
+
+    Examples:
+        You can write prose and also snippets from a REPL session.
+
+        >>> add_with_a_twist(10, 5)
+        5
+
+        >>> add_with_a_twist(5, 10)
+        -5
+    """
+
+    return a - b
+```
+
+
+### `Raises`
+
+Special section to document exceptions the code may raise.
+This creates a summary table with all the exceptions that the code might raise and the reasons that may lead to those exceptions.
+
+```py
+class MyException(Exception):
+    pass
+
+
+def my_division(a: int, b: int) -> float:
+    """
+    Raises:
+        MyException: When the result of the division would be negative.
+        ZeroDivisionError: When `b` is zero.
+    """
+
+    if a < 0 and b > 0 or a > 0 and b < 0:
+        raise MyException("Why?!")
+    return a / b
+```
+
+
+### `Returns`
+
+Special section to document the return value(s) of methods and functions.
+Do not add explicit type hints to the docstring.
+(Use `Yields` for generators.)
+
+```py
+import random
+
+
+def dice_roll() -> int:
+    """
+    Returns:
+        A random integer between 1 and 6, inclusive.
+    """
+    return random.randint(1, 6)
+```
+
+If the return type is a tuple, each value can be documented separately:
+
+```py
+def split_name(full_name: str) -> tuple[str, str, str]:
+    """
+    Returns:
+        The first name of the person.
+        All the middle names of the person.
+            This may be an empty string if no middle names are present.
+        The last name of the person.
+            This may be an empty string if there is no last name.
+    """
+    first, *others = full_name.split(" ", maxsplit=1)
+    *middle, last = (others[0] if others else "").rsplit(" ", maxsplit=1)
+    return first, (middle[0] if middle else ""), last
+```
+
 
 ## Documenting a function
 
