@@ -57,7 +57,7 @@ class App:
 
 ## generator
 
-Same as a [function / method](#function--method)
+Document in the same way as a [function / method](#function--method), but use the section [`Yields` instead of `Returns`](#Returns).
 
 <details>
 <summary>Example</summary>
