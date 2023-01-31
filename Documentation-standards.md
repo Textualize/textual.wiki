@@ -5,23 +5,10 @@ This document describes the documentation standards followed when documenting th
 This document serves as a set of guidelines aimed at removing the burden of making decisions from the person writing documentation.
 Above all, use your best judgement and don't be afraid to “go against” these recommendations when it makes sense.
 
-# Documentation in code
 
-## General guidelines
+# How do I document a...
 
- - Keep the docstrings as close as possible to the entity being documented.
-
- - Do not write type hints in comments.
- Our tooling generally picks it up from the actual signatures in the code and that deduplicates things that need to be maintained.
-
- - Docstrings are always _under_ what they are documenting, regardless of whether you are documenting a class or a variable.
-
- - When in doubt, 
-
-
-## How do I document a...
-
-### function / method
+## function / method
 
  1. Short function description in the first line.
  2. (optional) Blank line + information about the semantics of the function. In general, omit implementation details.
@@ -67,7 +54,7 @@ class App:
 </details>
 
 
-### class
+## class
 
  1. Short description in the first line.
  2. (optional) Blank line + information about the semantics of the function. In general, omit implementation details.
@@ -91,13 +78,13 @@ class Animator:
 </details>
 
 
-### method `__init__`
+## method `__init__`
 
 Document a method `__init__` as you would [document any other function / method](#a-function--method).
 Our tooling will show the documentation for `cls.__init__` under `cls`.
 
 
-### class attribute
+## class attribute
 
 This applies to attributes
 
@@ -116,7 +103,7 @@ class Button(Widget):
 ```
 
 
-### class instance attribute
+## class instance attribute
 
 This applies to attributes that are initialised in `__init__.
 
@@ -136,7 +123,7 @@ class Person:
 ```
 
 
-# property
+## property
 
 Document like a regular attribute.
 Do **not** add a section `Returns:` to properties.
@@ -159,20 +146,62 @@ class Color:
 
 </details>
 
-## Special sections
+
+## widget
+
+In the source code, follow the guidelines to document a [class](#class), [attributes](#attributes), and [methods](#function--method).
+Additionally:
+
+ - [ ] Make sure the attribute `BINDINGS` has an appropriate table (generate the boilerplate by running `tools/widget_documentation.py`).
+ - [ ] Make sure the attribute `COMPONENT_CLASSES` has an appropriate table (generate the boilerplate by running `tools/widget_documentation.py`).
+ - [ ] Create the reference page with the template provided in `docs/widgets/_template.md`.
+
+<details>
+<summary>Example</summary>
+
+```py
+class MyWidget(Widget):
+    """Does X in the UI."""
+
+    BINDINGS: ClassVar[list[BindingType]] = [("space", "handler_name", "description")]
+    """
+    | Key(s) | Description |
+    | :- | :- |
+    | space | Do X, Y, and Z. |
+    """
+
+    COMPONENT_CLASSES: ClassVar[set[str]] = {"mywidget--cursor"}
+    """
+    | Class | Description |
+    | :- | :- |
+    | `mywidget--cursor` | Target the cursor. |
+    """
+```
+
+
+## message / event
+
+Be sure to document the correct name of the handler for that message/event.
+
+
+# Special docstring sections
 
 The plugin `mkdocstrings` recognises some special sections, depending on the style we use for our docstrings (Google style) and depending on the context (are we documenting a class attribute? A function? A property?).
 
 
-### `Args`
+## `Args`
 
 Special section to document the arguments of a callable.
-Each item corresponds to an argument and you don't need to type them explicitly because the code is inspected to figure out the types of the arguments.
+
+Do not:
+
+ - add explicit type hints in the docstring; and
+ - write the default value by hand.
 
 **Example**:
 
 ```py
-def my_function(x: int, b: bool) -> int:
+def my_function(x: int = 42, b: bool = False) -> int:
     """
     Args:
         x: Description of what `x` is for. This can extend a bit if needed,
@@ -183,7 +212,7 @@ def my_function(x: int, b: bool) -> int:
 ```
 
 
-### `Attributes`
+## `Attributes`
 
 **We generally do not use this section.**
 
@@ -215,7 +244,7 @@ class MyClass:
 
 </details>
 
-### `Examples`
+## `Examples`
 
 Special section to write down usage examples.
 Only useful when the examples you want to write out make sense in a REPL session.
@@ -240,7 +269,7 @@ def add_with_a_twist(a: int, b: int) -> int:
 ```
 
 
-### `Raises`
+## `Raises`
 
 Special section to document exceptions the code may raise.
 This creates a summary table with all the exceptions that the code might raise and the reasons that may lead to those exceptions.
@@ -263,7 +292,7 @@ def my_division(a: int, b: int) -> float:
 ```
 
 
-### `Returns`
+## `Returns`
 
 Special section to document the return value(s) of methods and functions.
 Do not add explicit type hints to the docstring.
@@ -299,11 +328,16 @@ def split_name(full_name: str) -> tuple[str, str, str]:
 ```
 
 
-# Documentation outside source code
-
-
-
 # General style guidelines
+
+ - Keep the docstrings as close as possible to the entity being documented.
+
+ - Do not write type hints in comments.
+ Our tooling generally picks it up from the actual signatures in the code and that deduplicates things that need to be maintained.
+
+ - Docstrings are always _under_ what they are documenting, regardless of whether you are documenting a class or a variable.
+
+ - Default to alphabetical order if no other ordering is obvious.
 
  - In long-form comments/descriptions, start new sentences in new lines:
    - they are easier to read;
@@ -319,6 +353,8 @@ def split_name(full_name: str) -> tuple[str, str, str]:
  Keep it homogenous in the same list/document.
 
  - Use `sass` for Textual CSS code blocks.
+
+ - Use complete sentences in tables: capitalise the first letter and end with a punctuation mark.
 
 
 # References
