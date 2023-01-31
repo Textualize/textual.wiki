@@ -193,9 +193,41 @@ class MyWidget(Widget):
  - [ ] See how to document [attributes](#class-instance-attribute).
 
 
+# General style guidelines
+
+ - Keep the docstrings as close as possible to the entity being documented.
+
+ - Do not write type hints in comments.
+ Our tooling generally picks it up from the actual signatures in the code and that deduplicates things that need to be maintained.
+
+ - Docstrings are always _under_ what they are documenting, regardless of whether you are documenting a class or a variable.
+
+ - Default to alphabetical order if no other ordering is obvious.
+
+ - In long-form comments/descriptions, start new sentences in new lines:
+   - they are easier to read;
+   - they are easier to maintain; and
+   - they generate better diffs.
+
+ - Write full sentences in description columns in tables:
+    - upper-case first letter; and
+    - full stop at the end.
+
+ - If list items start with upper case, they end with full-stop.
+ Otherwise, they end with `semicolon`.
+ Keep it homogenous in the same list/document.
+
+ - Use `sass` for Textual CSS code blocks.
+
+ - Use complete sentences in tables: capitalise the first letter and end with a punctuation mark.
+
+
 # Special docstring sections
 
 The plugin `mkdocstrings` recognises some special sections, depending on the style we use for our docstrings (Google style) and depending on the context (are we documenting a class attribute? A function? A property?).
+
+The list below is not exhaustive.
+Instead, it shows the sections that are more commonly used in the Textual codebase.
 
 
 ## `Args`
@@ -335,35 +367,6 @@ def split_name(full_name: str) -> tuple[str, str, str]:
     *middle, last = (others[0] if others else "").rsplit(" ", maxsplit=1)
     return first, (middle[0] if middle else ""), last
 ```
-
-
-# General style guidelines
-
- - Keep the docstrings as close as possible to the entity being documented.
-
- - Do not write type hints in comments.
- Our tooling generally picks it up from the actual signatures in the code and that deduplicates things that need to be maintained.
-
- - Docstrings are always _under_ what they are documenting, regardless of whether you are documenting a class or a variable.
-
- - Default to alphabetical order if no other ordering is obvious.
-
- - In long-form comments/descriptions, start new sentences in new lines:
-   - they are easier to read;
-   - they are easier to maintain; and
-   - they generate better diffs.
-
- - Write full sentences in description columns in tables:
-    - upper-case first letter; and
-    - full stop at the end.
-
- - If list items start with upper case, they end with full-stop.
- Otherwise, they end with `semicolon`.
- Keep it homogenous in the same list/document.
-
- - Use `sass` for Textual CSS code blocks.
-
- - Use complete sentences in tables: capitalise the first letter and end with a punctuation mark.
 
 
 # References
