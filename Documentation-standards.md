@@ -250,6 +250,8 @@ class Input(Widget):
 
  - Use complete sentences in tables: capitalise the first letter and end with a punctuation mark.
 
+ - Do Not Use Title Case in markdown files.
+
 
 # Special docstring sections
 
