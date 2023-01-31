@@ -182,10 +182,15 @@ class MyWidget(Widget):
     """
 ```
 
+</details>
+
 
 ## message / event
 
-Be sure to document the correct name of the handler for that message/event.
+ - [ ] See how to document a [class](#class).
+   - [ ] Include the handler name in the extended docstring.
+ - [ ] See how to document an [`__init__` method](#method-__init__).
+ - [ ] See how to document [attributes](#class-instance-attribute).
 
 
 # Special docstring sections
