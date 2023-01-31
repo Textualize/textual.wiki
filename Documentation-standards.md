@@ -16,6 +16,148 @@ Above all, use your best judgement and don't be afraid to “go against” these
 
  - Docstrings are always _under_ what they are documenting, regardless of whether you are documenting a class or a variable.
 
+ - When in doubt, 
+
+
+## How do I document a...
+
+### function / method
+
+ 1. Short function description in the first line.
+ 2. (optional) Blank line + information about the semantics of the function. In general, omit implementation details.
+ 3. [Section `Args`](#Args) if there are arguments.
+ 4. [Section `Raises`](#Raises) if the function raises exceptions.
+ 5. [Section `Returns`](#Returns) if the function returns a value.
+ 6. Add type hints to arguments and return value.
+
+<details>
+<summary>Example</summary>
+
+```py
+class App:
+    # ...
+
+    def get_child_by_id(
+        self, id: str, expect_type: type[ExpectType] | None = None
+    ) -> ExpectType | Widget:
+        """Shorthand for self.screen.get_child(id: str).
+
+        Returns the first child (immediate descendent) of this DOMNode
+        with the given ID.
+
+        Args:
+            id: The ID of the node to search for.
+            expect_type: Require the object be of the supplied type, or None for any type.
+                Defaults to None.
+
+        Returns:
+            The first child of this node with the specified ID.
+
+        Raises:
+            NoMatches: if no children could be found for this ID
+            WrongType: if the wrong type was found.
+        """
+        return (
+            self.screen.get_child_by_id(id)
+            if expect_type is None
+            else self.screen.get_child_by_id(id, expect_type)
+        )
+```
+
+</details>
+
+
+### class
+
+ 1. Short description in the first line.
+ 2. (optional) Blank line + information about the semantics of the function. In general, omit implementation details.
+ 3. [Section `Examples`](#Examples) when it makes sense.
+
+**Do not**:
+
+ - Document the attributes here.
+ - Add the section `Attributes:` here.
+
+<details>
+<summary>Example</summary>
+
+```py
+class Animator:
+    """An object to manage updates to a given attribute over a period of time."""
+
+    def __init__(self, app: App, frames_per_second: int = 60) -> None:
+```
+
+</details>
+
+
+### method `__init__`
+
+Document a method `__init__` as you would [document any other function / method](#a-function--method).
+Our tooling will show the documentation for `cls.__init__` under `cls`.
+
+
+### class attribute
+
+This applies to attributes
+
+ 1. Add a docstring under the attribute.
+ 2. Add the appropriate type hint to the attribute **even if it is inferrable from the context**, otherwise the documentation tooling won't know the type.
+
+<details>
+<summary>Example</summary>
+
+```py
+class Button(Widget):
+    # ...
+    
+    ACTIVE_EFFECT_DURATION: float = 0.3
+    """Buttons clicked get the class `-active` for these many seconds."""
+```
+
+
+### class instance attribute
+
+This applies to attributes that are initialised in `__init__.
+
+ 1. Add a docstring under the attribute.
+ 2. Add the appropriate type hint to the attribute **even if it is inferrable from the context**, otherwise the documentation tooling won't know the type.
+
+<details>
+<summary>Example</summary>
+
+```py
+class Person:
+    """Model a human being."""
+
+    def __init__(self, name: str):
+        self.name: str = name  # Explicit type hint is for the documentation tooling.
+        """The legal name of this person."""
+```
+
+
+# property
+
+Document like a regular attribute.
+Do **not** add a section `Returns:` to properties.
+
+ 1. Short description under the header.
+ 2. Add a type hint for the return value.
+
+<details>
+<summary>Example</summary>
+
+```py
+class Color:
+    # ...
+
+    @property
+    def r(self) -> int:
+        """Red channel value."""
+        return int(self.hex_value[:2], 16)
+```
+
+</details>
 
 ## Special sections
 
@@ -155,107 +297,6 @@ def split_name(full_name: str) -> tuple[str, str, str]:
     *middle, last = (others[0] if others else "").rsplit(" ", maxsplit=1)
     return first, (middle[0] if middle else ""), last
 ```
-
-
-## How do I document...
-
-### a function / method
-
- 1. Short function description in the first line.
- 2. (optional) Blank line + information about the semantics of the function. In general, omit implementation details.
- 3. [Section `Args`](#Args) if there are arguments.
- 4. [Section `Raises`](#Raises) if the function raises exceptions.
- 5. [Section `Returns`](#Returns) if the function returns a value.
- 6. Add type hints to arguments and return value.
-
-<details>
-<summary>Example</summary>
-
-```py
-class App:
-    # ...
-
-    def get_child_by_id(
-        self, id: str, expect_type: type[ExpectType] | None = None
-    ) -> ExpectType | Widget:
-        """Shorthand for self.screen.get_child(id: str).
-
-        Returns the first child (immediate descendent) of this DOMNode
-        with the given ID.
-
-        Args:
-            id: The ID of the node to search for.
-            expect_type: Require the object be of the supplied type, or None for any type.
-                Defaults to None.
-
-        Returns:
-            The first child of this node with the specified ID.
-
-        Raises:
-            NoMatches: if no children could be found for this ID
-            WrongType: if the wrong type was found.
-        """
-        return (
-            self.screen.get_child_by_id(id)
-            if expect_type is None
-            else self.screen.get_child_by_id(id, expect_type)
-        )
-```
-
-</details>
-
-
-### a class
-
- 1. Short description in the first line.
- 2. (optional) Blank line + information about the semantics of the function. In general, omit implementation details.
- 3. [Section `Examples`](#Examples) when it makes sense.
-
-**Do not**:
-
- - Document the attributes here.
- - Add the section `Attributes:` here.
-
-<details>
-<summary>Example</summary>
-
-```py
-class Animator:
-    """An object to manage updates to a given attribute over a period of time."""
-
-    def __init__(self, app: App, frames_per_second: int = 60) -> None:
-```
-
-</details>
-
-
-### a method `__init__`
-
-Document a method `__init__` as you would [document any other function / method](#a-function--method).
-Our tooling will show the documentation for `cls.__init__` under `cls`.
-
-
-### a class attribute
-
-This applies to attributes
-
- 1. Add a docstring under the attribute.
- 2. Add the appropriate type hint to the attribute.
-
-<details>
-<summary>Example</summary>
-
-```py
-class Button(Widget):
-    # ...
-    
-    ACTIVE_EFFECT_DURATION: float = 0.3
-    """Buttons clicked get the class `-active` for these many seconds."""
-```
-
-
-### a class instance attribute
-
 
 
 # Documentation outside source code
