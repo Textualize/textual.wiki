@@ -224,6 +224,8 @@ class Input(Widget):
 
  - Keep the docstrings as close as possible to the entity being documented.
 
+ - Do not leave an empty blank line at the end of the docstring.
+
  - Do not write type hints in comments.
  Our tooling generally picks it up from the actual signatures in the code and that deduplicates things that need to be maintained.
 
