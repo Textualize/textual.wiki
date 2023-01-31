@@ -12,6 +12,7 @@ Above all, use your best judgement and don't be afraid to “go against” these
 
  - Short function description in the first line.
  - (optional) Blank line + information about the semantics of the function. In general, omit implementation details.
+ - [Section `Examples`](#Examples) if it makes sense to include usage examples if needed.
  - [Section `Args`](#Args) if there are arguments.
  - [Section `Raises`](#Raises) if the function raises exceptions.
  - [Section `Returns`](#Returns) if the function returns a value.
