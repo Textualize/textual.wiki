@@ -10,12 +10,12 @@ Above all, use your best judgement and don't be afraid to “go against” these
 
 ## function / method
 
- 1. Short function description in the first line.
- 2. (optional) Blank line + information about the semantics of the function. In general, omit implementation details.
- 3. [Section `Args`](#Args) if there are arguments.
- 4. [Section `Raises`](#Raises) if the function raises exceptions.
- 5. [Section `Returns`](#Returns) if the function returns a value.
- 6. Add type hints to arguments and return value.
+ - Short function description in the first line.
+ - (optional) Blank line + information about the semantics of the function. In general, omit implementation details.
+ - [Section `Args`](#Args) if there are arguments.
+ - [Section `Raises`](#Raises) if the function raises exceptions.
+ - [Section `Returns`](#Returns) if the function returns a value.
+ - Add type hints to arguments and return value.
 
 <details>
 <summary>Example</summary>
@@ -56,9 +56,9 @@ class App:
 
 ## class
 
- 1. Short description in the first line.
- 2. (optional) Blank line + information about the semantics of the function. In general, omit implementation details.
- 3. [Section `Examples`](#Examples) when it makes sense.
+ - Short description in the first line.
+ - (optional) Blank line + information about the semantics of the function. In general, omit implementation details.
+ - [Section `Examples`](#Examples) when it makes sense.
 
 **Do not**:
 
@@ -88,8 +88,9 @@ Our tooling will show the documentation for `cls.__init__` under `cls`.
 
 This applies to attributes
 
- 1. Add a docstring under the attribute.
- 2. Add the appropriate type hint to the attribute **even if it is inferrable from the context**, otherwise the documentation tooling won't know the type.
+ - Add a docstring under the attribute.
+ - Add the appropriate type hint to the attribute **even if it is inferrable from the context**, otherwise the documentation tooling won't know the type.
+ - _Consider_ listing attributes in alphabetical order.
 
 <details>
 <summary>Example</summary>
@@ -109,8 +110,9 @@ class Button(Widget):
 
 This applies to attributes that are initialised in `__init__.
 
- 1. Add a docstring under the attribute.
- 2. Add the appropriate type hint to the attribute **even if it is inferrable from the context**, otherwise the documentation tooling won't know the type.
+ - Add a docstring under the attribute.
+ - Add the appropriate type hint to the attribute **even if it is inferrable from the context**, otherwise the documentation tooling won't know the type.
+ - _Consider_ listing attributes in alphabetical order.
 
 <details>
 <summary>Example</summary>
@@ -132,8 +134,8 @@ class Person:
 Document like a regular attribute.
 Do **not** add a section `Returns:` to properties.
 
- 1. Short description under the header.
- 2. Add a type hint for the return value.
+ - Short description under the header.
+ - Add a type hint for the return value.
 
 <details>
 <summary>Example</summary>
@@ -156,9 +158,9 @@ class Color:
 In the source code, follow the guidelines to document a [class](#class), [attributes](#attributes), and [methods](#function--method).
 Additionally:
 
- - [ ] Make sure the attribute `BINDINGS` has an appropriate table (generate the boilerplate by running `tools/widget_documentation.py`).
- - [ ] Make sure the attribute `COMPONENT_CLASSES` has an appropriate table (generate the boilerplate by running `tools/widget_documentation.py`).
- - [ ] Create the reference page with the template provided in `docs/widgets/_template.md`.
+ - Make sure the attribute `BINDINGS` has an appropriate table (generate the boilerplate by running `tools/widget_documentation.py`).
+ - Make sure the attribute `COMPONENT_CLASSES` has an appropriate table (generate the boilerplate by running `tools/widget_documentation.py`).
+ - Create the reference page with the template provided in `docs/widgets/_template.md`.
 
 <details>
 <summary>Example</summary>
@@ -187,11 +189,36 @@ class MyWidget(Widget):
 
 ## message / event
 
- - [ ] See how to document a [class](#class).
-   - [ ] Include the handler name in the extended docstring.
- - [ ] See how to document an [`__init__` method](#method-__init__).
- - [ ] See how to document [attributes](#class-instance-attribute).
+ - See how to document a [class](#class).
+   - Include the handler name in the extended docstring.
+ - See how to document an [`__init__` method](#method-__init__).
+ - See how to document [attributes](#class-instance-attribute).
 
+<details>
+<summary>Example</summary>
+
+```py
+class Input(Widget):
+    # ...
+
+    class Changed(Message, bubble=True):
+        """Emitted when the value changes.
+
+        Can be handled using `on_input_changed` in a subclass of `Input` or in a parent
+        widget in the DOM.
+
+        Attributes:
+            value: The value that the input was changed to.
+            input: The `Input` widget that was changed.
+        """
+
+        def __init__(self, sender: Input, value: str) -> None:
+            super().__init__(sender)
+            self.value: str = value
+            self.input: Input = sender
+```
+
+</details>
 
 # General style guidelines
 
