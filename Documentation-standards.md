@@ -43,7 +43,13 @@ def my_function(x: int, b: bool) -> int:
 
 ### `Attributes`
 
+**We generally do not use this section.**
+
 Special section to document the attributes of a class.
+
+<details>
+<summary>See the explanation/example for this section nonetheless.</summary>
+
 This creates a summary table with attribute names, types, and descriptions.
 For attributes to be adequately typed in the `Attributes` section, they must be typed explicitly (either in the body or in `__init__`).
 
@@ -65,6 +71,7 @@ class MyClass:
         self.attr2: int = 42  # The explicit type hint here is for `Attributes` to pick it up.
 ```
 
+</details>
 
 ### `Examples`
 
@@ -150,62 +157,104 @@ def split_name(full_name: str) -> tuple[str, str, str]:
 ```
 
 
-## Documenting a function
+## How do I document...
+
+### a function / method
 
  1. Short function description in the first line.
- 2. Empty blank line.
- 3. Longer description with further details, examples, notes, nuances, things to consider, etc.
- 4. A section 
+ 2. (optional) Blank line + information about the semantics of the function. In general, omit implementation details.
+ 3. [Section `Args`](#Args) if there are arguments.
+ 4. [Section `Raises`](#Raises) if the function raises exceptions.
+ 5. [Section `Returns`](#Returns) if the function returns a value.
+ 6. Add type hints to arguments and return value.
+
+<details>
+<summary>Example</summary>
 
 ```py
-def my_function(x: int, b: bool) -> int:
-    """Short function description.
+class App:
+    # ...
 
-    Longer function description.
-    This is a good place to show examples (if needed) or to talk about
-    nuances or idiosyncrasies of this function.
-    I suggest you start new sentences in new lines.
+    def get_child_by_id(
+        self, id: str, expect_type: type[ExpectType] | None = None
+    ) -> ExpectType | Widget:
+        """Shorthand for self.screen.get_child(id: str).
 
-    Note:
-        Any thing that starts with a string and then contains a colon will
-        render a new collapsible admonition in our docs.
-        Some of these blocks have special treatment, like the ones that follow.
+        Returns the first child (immediate descendent) of this DOMNode
+        with the given ID.
 
-    Args:
-        x: The important integer. If the description becomes really long,
-            you can wrap it without any issues BUT you need to make sure you
-            indent it.
-        b: The important Boolean.
+        Args:
+            id: The ID of the node to search for.
+            expect_type: Require the object be of the supplied type, or None for any type.
+                Defaults to None.
 
-    Raises:
-        SomeError: Why/when is this error raised?
-        AnotherError: How about this one?
+        Returns:
+            The first child of this node with the specified ID.
 
-    Returns:
-        Description of what is returned.
-    """
-
-    return x if b else -x
+        Raises:
+            NoMatches: if no children could be found for this ID
+            WrongType: if the wrong type was found.
+        """
+        return (
+            self.screen.get_child_by_id(id)
+            if expect_type is None
+            else self.screen.get_child_by_id(id, expect_type)
+        )
 ```
+
+</details>
+
+
+### a class
+
+ 1. Short description in the first line.
+ 2. (optional) Blank line + information about the semantics of the function. In general, omit implementation details.
+ 3. [Section `Examples`](#Examples) when it makes sense.
+
+**Do not**:
+
+ - Document the attributes here.
+ - Add the section `Attributes:` here.
+
+<details>
+<summary>Example</summary>
 
 ```py
-"""Short module description.
+class Animator:
+    """An object to manage updates to a given attribute over a period of time."""
 
-Write a longer description here.
-Any examples worth showing?
-I suggest you start new sentences in new lines.
-Always.
-Easier to read, easier to maintain, and generates better diffs.
-"""
-
-
-GLOBAL: type = value
-"""Short variable description.
-
-Do you need to add more detail?
-Do so here, without any problem!
-"""
+    def __init__(self, app: App, frames_per_second: int = 60) -> None:
 ```
+
+</details>
+
+
+### a method `__init__`
+
+Document a method `__init__` as you would [document any other function / method](#a-function--method).
+Our tooling will show the documentation for `cls.__init__` under `cls`.
+
+
+### a class attribute
+
+This applies to attributes
+
+ 1. Add a docstring under the attribute.
+ 2. Add the appropriate type hint to the attribute.
+
+<details>
+<summary>Example</summary>
+
+```py
+class Button(Widget):
+    # ...
+    
+    ACTIVE_EFFECT_DURATION: float = 0.3
+    """Buttons clicked get the class `-active` for these many seconds."""
+```
+
+
+### a class instance attribute
 
 
 
