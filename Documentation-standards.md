@@ -102,6 +102,8 @@ class Button(Widget):
     """Buttons clicked get the class `-active` for these many seconds."""
 ```
 
+</details>
+
 
 ## class instance attribute
 
@@ -121,6 +123,8 @@ class Person:
         self.name: str = name  # Explicit type hint is for the documentation tooling.
         """The legal name of this person."""
 ```
+
+</details>
 
 
 ## property
