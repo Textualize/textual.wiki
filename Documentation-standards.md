@@ -55,6 +55,40 @@ class App:
 </details>
 
 
+## generator
+
+Same as a [function / method](#function--method)
+
+<details>
+<summary>Example</summary>
+
+```py
+class DOMQuery(Generic[QueryType]):
+    # ...
+
+    def results(
+        self, filter_type: type[ExpectType] | None = None
+    ) -> Iterator[Widget | ExpectType]:
+        """Get query results, optionally filtered by a given type.
+
+        Args:
+            filter_type: A Widget class to filter results,
+                or None for no filter. Defaults to None.
+
+        Yields:
+            An iterator of Widget instances.
+        """
+        if filter_type is None:
+            yield from self
+        else:
+            for node in self:
+                if isinstance(node, filter_type):
+                    yield node
+```
+
+</details>
+
+
 ## class
 
  - Short description in the first line.
