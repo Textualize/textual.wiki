@@ -402,6 +402,7 @@ def split_name(full_name: str) -> tuple[str, str, str]:
 
 # References
 
+ - [tracking issue](https://github.com/Textualize/textual/issues/1678)
  - mkdocstrings plugin (https://mkdocstrings.github.io) and especially the Python handler (https://mkdocstrings.github.io/python/) for it;
  - griffe (https://mkdocstrings.github.io/griffe/) on top of which mkdocstrings/Python builds;
  - napoleon (https://sphinxcontrib-napoleon.readthedocs.io/en/latest/index.html) on top of which griffe builds;
