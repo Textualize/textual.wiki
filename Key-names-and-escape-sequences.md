@@ -1733,8 +1733,8 @@ The following is a breakdown of sequences encountered, which were unknown to Tex
 | `\x1b[28;2~` | After pressing shift-delete (XTerm(378)-Darwin) |  |
 | `\x1b[28;6~` | ctrl-shift-insert<br> (XTerm(378)-Darwin) |  |
 | `\x1b[28;5~` | ctrl-insert (XTerm(378)-Darwin) |  |
-| `\x1b[23$` | shift-F11 (urxvt-Darwin) |  |
-| | shift-f11 (urxvt-Linux) | |
+| `\x1b[23$` | shift-f11 (urxvt-Linux) |  |
+| | shift-F11 (urxvt-Darwin) | |
 | `\x1b[24$` | shift-f12 (urxvt-Linux) |  |
 | | shift-F12 (urxvt-Darwin) | |
 | `\x1b[11^` | ctrl-F1 (urxvt-Darwin) | [#3737](https://github.com/Textualize/textual/pull/3737) |
@@ -1748,16 +1748,16 @@ The following is a breakdown of sequences encountered, which were unknown to Tex
 | `\x1b[21^` | ctrl-F10 (urxvt-Darwin) | [#3737](https://github.com/Textualize/textual/pull/3737) |
 | `\x1b[23^` | ctrl-F11 (urxvt-Darwin) | [#3737](https://github.com/Textualize/textual/pull/3737) |
 | `\x1b[24^` | ctrl-F12 (urxvt-Darwin) | [#3737](https://github.com/Textualize/textual/pull/3737) |
-| `\x1b[3$` | shift-delete (urxvt-Linux) |  |
-| | shift-delete (urxvt-Darwin) | |
-| `\x1b[7$` | shift-home (urxvt-Linux) |  |
-| | shift-home (urxvt-Darwin) | |
+| `\x1b[3$` | shift-delete (urxvt-Darwin) |  |
+| | shift-delete (urxvt-Linux) | |
+| `\x1b[7$` | shift-home (urxvt-Darwin) |  |
+| | shift-home (urxvt-Linux) | |
 | `\x1b[8$` | shift-end (urxvt-Darwin) |  |
 | | shift-end (urxvt-Linux) | |
-| `\x1b[3^` | ctrl-del (urxvt-Darwin) |  |
-| | ctrl-del (urxvt-Linux) | |
-| `\x1b[7^` | ctrl-home (urxvt-Darwin) |  |
-| | ctrl-home (urxvt-Linux) | |
+| `\x1b[3^` | ctrl-del (urxvt-Linux) |  |
+| | ctrl-del (urxvt-Darwin) | |
+| `\x1b[7^` | ctrl-home (urxvt-Linux) |  |
+| | ctrl-home (urxvt-Darwin) | |
 | `\x1b[8^` | ctrl-end (urxvt-Darwin) |  |
 | | ctrl-end (urxvt-Linux) | |
 | `\x1b[5^` | ctrl-pgup (urxvt-Linux) |  |
