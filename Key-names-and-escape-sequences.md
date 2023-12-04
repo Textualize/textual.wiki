@@ -1726,99 +1726,99 @@ Actually ctrl+/
 
 The following is a breakdown of sequences encountered, which were unknown to Textual. Some of these may go on to be handled following this writeup. The main guidance we'll follow here is that a *new* binding name that might not be common to all terminals should be avoided (because it may encourage developers to bind keys that aren't very portable, thus resulting in a degraded user experience); on the other hand, if an escape sequence is encountered for a particular terminal that maps to a very common binding, unless we can find a good reason to not do so (so checking for any sort of sequence clash would be a good idea here), we should add support for that sequence.
 
-| Sequence | Notes |
-| - | - |
-| `\x1bd` | Pressed ctrl-home (Hyper (3.4.1)-Windows) |
-| `\x1bw` | Also after pressing ctrl-home, then escape. (Hyper (3.4.1)-Windows) |
-| `\x1b[28;2~` | After pressing shift-delete (XTerm(378)-Darwin) |
-| `\x1b[28;6~` | ctrl-shift-insert<br> (XTerm(378)-Darwin) |
-| `\x1b[28;5~` | ctrl-insert (XTerm(378)-Darwin) |
-| `\x1b[23$` | shift-f11 (urxvt-Linux) |
-| | shift-F11 (urxvt-Darwin) |
-| `\x1b[24$` | shift-F12 (urxvt-Darwin) |
-| | shift-f12 (urxvt-Linux) |
-| `\x1b[11^` | ctrl-F1 (urxvt-Darwin) |
-| `\x1b[12^` | ctrl-F2 (urxvt-Darwin) |
-| `\x1b[14^` | ctrl-F4 (urxvt-Darwin) |
-| `\x1b[15^` | ctrl-F5 (urxvt-Darwin) |
-| `\x1b[17^` | ctrl-F6 (urxvt-Darwin) |
-| `\x1b[18^` | ctrl-F7 (urxvt-Darwin) |
-| `\x1b[19^` | ctrl-F8 (urxvt-Darwin) |
-| `\x1b[20^` | ctrl-F9 (urxvt-Darwin) |
-| `\x1b[21^` | ctrl-F10 (urxvt-Darwin) |
-| `\x1b[23^` | ctrl-F11 (urxvt-Darwin) |
-| `\x1b[24^` | ctrl-F12 (urxvt-Darwin) |
-| `\x1b[3$` | shift-delete (urxvt-Darwin) |
-| | shift-delete (urxvt-Linux) |
-| `\x1b[7$` | shift-home (urxvt-Darwin) |
-| | shift-home (urxvt-Linux) |
-| `\x1b[8$` | shift-end (urxvt-Linux) |
-| | shift-end (urxvt-Darwin) |
-| `\x1b[3^` | ctrl-del (urxvt-Linux) |
-| | ctrl-del (urxvt-Darwin) |
-| `\x1b[7^` | ctrl-home (urxvt-Linux) |
-| | ctrl-home (urxvt-Darwin) |
-| `\x1b[8^` | ctrl-end (urxvt-Darwin) |
-| | ctrl-end (urxvt-Linux) |
-| `\x1b[5^` | ctrl-pgup (urxvt-Linux) |
-| | ctrl-pgup (urxvt-Darwin) |
-| `\x1b[6^` | ctrl-pgdn (urxvt-Darwin) |
-| | ctrl-pgdn (urxvt-Linux) |
-| `\x1bOm` | shift-minus on the numeric keypad (urxvt-Darwin) |
-| `\x1bOk` | shift-plus on the numeric keypad (urxvt-Darwin) |
-| `\x1bOw` | shift-home/7 on the numeric keypad (urxvt-Darwin) |
-| `\x1bOx` | shift-8 on the numeric keyboard (urxvt-Darwin) |
-| `\x1bOo` | shift-/ on the numeric keypad. (urxvt-Darwin) |
-| `\x1bOj` | shift-* on the numeric keypad (urxvt-Darwin) |
-| `\x1b[a` | shift-up (urxvt-Darwin) |
-| `\x1b[b` | shift-down (urxvt-Darwin) |
-| `\x1b[d` | shift-left (urxvt-Darwin) |
-| | shift-left (urxvt-Linux) |
-| `\x1b[c` | shift-right (urxvt-Linux) |
-| | shift-right (urxvt-Darwin) |
-| `\x1bOa` | ctrl-up (urxvt-Darwin) |
-| `\x1bOb` | ctrl-down (urxvt-Darwin) |
-| `\x1bOu` | shift-5 on the numeric keypad (urxvt-Darwin) |
-| `\x1b§` | Opt+secton sign (WezTerm (20230712-072601-f4abf8fd)-Darwin) |
-| `\x1b1` | Opt+1 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |
-| `\x1b2` | Opt+2 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |
-| `\x1b3` | Opt+3 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |
-| `\x1b4` | Opt+4 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |
-| `\x1b5` | Opt+5 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |
-| `\x1b6` | Opt+6 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |
-| `\x1b7` | Opt+7 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |
-| `\x1b8` | Opt+8 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |
-| `\x1b9` | Opt+9 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |
-| `\x1b0` | Opt+0 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |
-| `\x1b-` | Opt+minus (WezTerm (20230712-072601-f4abf8fd)-Darwin) |
-| `\x1b=` | Opt+= (WezTerm (20230712-072601-f4abf8fd)-Darwin) |
-| `\x1b[1;9P11` | I missed where this came from (Kitty-Darwin) |
-| `\x1b[167;5u` | This is ctrl-§ (Kitty-Darwin) |
-| `\x1b[97;9u` | Not sure how I got this one; It was while I was annotating another key so I think it may have happened while inside the dialog.<br><br>Actually, it can't have been while I was in the dialog, beause it's only when we're in the key recording widget that this is a thing?<br><br>On the third hand... the unknown sequence capture code is in place all the time. Perhaps I should remove it when not in the relevant widget?<br> (Kitty-Darwin) |
-| `\x1b[3;13~` | ctrl-cmd-del (Kitty-Darwin) |
-| `\x1b[1;13H` | ctrl-cmd-home (Kitty-Darwin) |
-| `\x1b[1;13F` | ctrl-cmd-end (Kitty-Darwin) |
-| `\x1b[5;13~` | ctrl-cmd-pgup (Kitty-Darwin) |
-| `\x1b[6;13~` | ctrl-cmd-pgdn (Kitty-Darwin) |
-| `\x1b[49;13u` | ctrl-cmd-1 (Kitty-Darwin) |
-| `\x1b[50;13u` | ctrl-cmd-2 (Kitty-Darwin) |
-| `\x1b[51;13u` | ctrl-cmd-3 (Kitty-Darwin) |
-| `\x1b[52;13u` | ctrl-cmd-4 (Kitty-Darwin) |
-| `\x1b[53;13u` | ctrl-cmd-5 (Kitty-Darwin) |
-| `\x1b[54;13u` | ctrl-cmd-6 (Kitty-Darwin) |
-| `\x1b[55;13u` | ctrl-cmd-7 (Kitty-Darwin) |
-| `\x1b[56;13u` | ctrl-cmd-8 (Kitty-Darwin) |
-| `\x1b[57;13u` | ctrl-cmd-9 (Kitty-Darwin) |
-| `\x1b[48;13u` | ctrl-cmd-0 (Kitty-Darwin) |
-| `\x1b[45;13u` | ctrl-cmd-- (Kitty-Darwin) |
-| `\x1b[61;13u` | ctrl-cmd-+ (Kitty-Darwin) |
-| `\x1b[91;13u` | ctrl-cmd-[ (Kitty-Darwin) |
-| `\x1b[93;13u` | ctrl-cmd-] (Kitty-Darwin) |
-| `\x1b[92;13u` | ctrl-cmd-\ (Kitty-Darwin) |
-| `\x1b[39;13u` | ctrl-cmd-' (Kitty-Darwin) |
-| `\x1b[59;13u` | ctrl-cmd-; (Kitty-Darwin) |
-| `\x1b[47;13u` | ctrl-cmd-/ (Kitty-Darwin) |
-| `\x1b[46;13u` | ctrl-cmd-. (Kitty-Darwin) |
-| `\x1b[2;2~` | shift-insert (rio (0.0.26)-Darwin) |
-| `\x1bO2P` | shift-f2 (contour (0.3.12.262)-Darwin) |
-| `\x1bO2S` | shift-f4 (contour (0.3.12.262)-Darwin) |
+| Sequence | Notes | Handled Via |
+| - | - | - |
+| `\x1bd` | Pressed ctrl-home (Hyper (3.4.1)-Windows) |  |
+| `\x1bw` | Also after pressing ctrl-home, then escape. (Hyper (3.4.1)-Windows) |  |
+| `\x1b[28;2~` | After pressing shift-delete (XTerm(378)-Darwin) |  |
+| `\x1b[28;6~` | ctrl-shift-insert<br> (XTerm(378)-Darwin) |  |
+| `\x1b[28;5~` | ctrl-insert (XTerm(378)-Darwin) |  |
+| `\x1b[23$` | shift-F11 (urxvt-Darwin) |  |
+| | shift-f11 (urxvt-Linux) | |
+| `\x1b[24$` | shift-F12 (urxvt-Darwin) |  |
+| | shift-f12 (urxvt-Linux) | |
+| `\x1b[11^` | ctrl-F1 (urxvt-Darwin) | [#3737](https://github.com/Textualize/textual/pull/3737) |
+| `\x1b[12^` | ctrl-F2 (urxvt-Darwin) | [#3737](https://github.com/Textualize/textual/pull/3737) |
+| `\x1b[14^` | ctrl-F4 (urxvt-Darwin) | [#3737](https://github.com/Textualize/textual/pull/3737) |
+| `\x1b[15^` | ctrl-F5 (urxvt-Darwin) | [#3737](https://github.com/Textualize/textual/pull/3737) |
+| `\x1b[17^` | ctrl-F6 (urxvt-Darwin) | [#3737](https://github.com/Textualize/textual/pull/3737) |
+| `\x1b[18^` | ctrl-F7 (urxvt-Darwin) | [#3737](https://github.com/Textualize/textual/pull/3737) |
+| `\x1b[19^` | ctrl-F8 (urxvt-Darwin) | [#3737](https://github.com/Textualize/textual/pull/3737) |
+| `\x1b[20^` | ctrl-F9 (urxvt-Darwin) | [#3737](https://github.com/Textualize/textual/pull/3737) |
+| `\x1b[21^` | ctrl-F10 (urxvt-Darwin) | [#3737](https://github.com/Textualize/textual/pull/3737) |
+| `\x1b[23^` | ctrl-F11 (urxvt-Darwin) | [#3737](https://github.com/Textualize/textual/pull/3737) |
+| `\x1b[24^` | ctrl-F12 (urxvt-Darwin) | [#3737](https://github.com/Textualize/textual/pull/3737) |
+| `\x1b[3$` | shift-delete (urxvt-Darwin) |  |
+| | shift-delete (urxvt-Linux) | |
+| `\x1b[7$` | shift-home (urxvt-Linux) |  |
+| | shift-home (urxvt-Darwin) | |
+| `\x1b[8$` | shift-end (urxvt-Linux) |  |
+| | shift-end (urxvt-Darwin) | |
+| `\x1b[3^` | ctrl-del (urxvt-Darwin) |  |
+| | ctrl-del (urxvt-Linux) | |
+| `\x1b[7^` | ctrl-home (urxvt-Darwin) |  |
+| | ctrl-home (urxvt-Linux) | |
+| `\x1b[8^` | ctrl-end (urxvt-Darwin) |  |
+| | ctrl-end (urxvt-Linux) | |
+| `\x1b[5^` | ctrl-pgup (urxvt-Darwin) |  |
+| | ctrl-pgup (urxvt-Linux) | |
+| `\x1b[6^` | ctrl-pgdn (urxvt-Linux) |  |
+| | ctrl-pgdn (urxvt-Darwin) | |
+| `\x1bOm` | shift-minus on the numeric keypad (urxvt-Darwin) | [#3769](https://github.com/Textualize/textual/pull/3769) |
+| `\x1bOk` | shift-plus on the numeric keypad (urxvt-Darwin) | [#3769](https://github.com/Textualize/textual/pull/3769) |
+| `\x1bOw` | shift-home/7 on the numeric keypad (urxvt-Darwin) | [#3769](https://github.com/Textualize/textual/pull/3769) |
+| `\x1bOx` | shift-8 on the numeric keyboard (urxvt-Darwin) | [#3769](https://github.com/Textualize/textual/pull/3769) |
+| `\x1bOo` | shift-/ on the numeric keypad. (urxvt-Darwin) | [#3769](https://github.com/Textualize/textual/pull/3769) |
+| `\x1bOj` | shift-* on the numeric keypad (urxvt-Darwin) | [#3769](https://github.com/Textualize/textual/pull/3769) |
+| `\x1b[a` | shift-up (urxvt-Darwin) |  |
+| `\x1b[b` | shift-down (urxvt-Darwin) |  |
+| `\x1b[d` | shift-left (urxvt-Darwin) |  |
+| | shift-left (urxvt-Linux) | |
+| `\x1b[c` | shift-right (urxvt-Linux) |  |
+| | shift-right (urxvt-Darwin) | |
+| `\x1bOa` | ctrl-up (urxvt-Darwin) |  |
+| `\x1bOb` | ctrl-down (urxvt-Darwin) |  |
+| `\x1bOu` | shift-5 on the numeric keypad (urxvt-Darwin) | [#3769](https://github.com/Textualize/textual/pull/3769) |
+| `\x1b§` | Opt+secton sign (WezTerm (20230712-072601-f4abf8fd)-Darwin) |  |
+| `\x1b1` | Opt+1 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |  |
+| `\x1b2` | Opt+2 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |  |
+| `\x1b3` | Opt+3 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |  |
+| `\x1b4` | Opt+4 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |  |
+| `\x1b5` | Opt+5 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |  |
+| `\x1b6` | Opt+6 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |  |
+| `\x1b7` | Opt+7 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |  |
+| `\x1b8` | Opt+8 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |  |
+| `\x1b9` | Opt+9 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |  |
+| `\x1b0` | Opt+0 (WezTerm (20230712-072601-f4abf8fd)-Darwin) |  |
+| `\x1b-` | Opt+minus (WezTerm (20230712-072601-f4abf8fd)-Darwin) |  |
+| `\x1b=` | Opt+= (WezTerm (20230712-072601-f4abf8fd)-Darwin) |  |
+| `\x1b[1;9P11` | I missed where this came from (Kitty-Darwin) |  |
+| `\x1b[167;5u` | This is ctrl-§ (Kitty-Darwin) |  |
+| `\x1b[97;9u` | Not sure how I got this one; It was while I was annotating another key so I think it may have happened while inside the dialog.<br><br>Actually, it can't have been while I was in the dialog, beause it's only when we're in the key recording widget that this is a thing?<br><br>On the third hand... the unknown sequence capture code is in place all the time. Perhaps I should remove it when not in the relevant widget?<br> (Kitty-Darwin) |  |
+| `\x1b[3;13~` | ctrl-cmd-del (Kitty-Darwin) |  |
+| `\x1b[1;13H` | ctrl-cmd-home (Kitty-Darwin) |  |
+| `\x1b[1;13F` | ctrl-cmd-end (Kitty-Darwin) |  |
+| `\x1b[5;13~` | ctrl-cmd-pgup (Kitty-Darwin) |  |
+| `\x1b[6;13~` | ctrl-cmd-pgdn (Kitty-Darwin) |  |
+| `\x1b[49;13u` | ctrl-cmd-1 (Kitty-Darwin) |  |
+| `\x1b[50;13u` | ctrl-cmd-2 (Kitty-Darwin) |  |
+| `\x1b[51;13u` | ctrl-cmd-3 (Kitty-Darwin) |  |
+| `\x1b[52;13u` | ctrl-cmd-4 (Kitty-Darwin) |  |
+| `\x1b[53;13u` | ctrl-cmd-5 (Kitty-Darwin) |  |
+| `\x1b[54;13u` | ctrl-cmd-6 (Kitty-Darwin) |  |
+| `\x1b[55;13u` | ctrl-cmd-7 (Kitty-Darwin) |  |
+| `\x1b[56;13u` | ctrl-cmd-8 (Kitty-Darwin) |  |
+| `\x1b[57;13u` | ctrl-cmd-9 (Kitty-Darwin) |  |
+| `\x1b[48;13u` | ctrl-cmd-0 (Kitty-Darwin) |  |
+| `\x1b[45;13u` | ctrl-cmd-- (Kitty-Darwin) |  |
+| `\x1b[61;13u` | ctrl-cmd-+ (Kitty-Darwin) |  |
+| `\x1b[91;13u` | ctrl-cmd-[ (Kitty-Darwin) |  |
+| `\x1b[93;13u` | ctrl-cmd-] (Kitty-Darwin) |  |
+| `\x1b[92;13u` | ctrl-cmd-\ (Kitty-Darwin) |  |
+| `\x1b[39;13u` | ctrl-cmd-' (Kitty-Darwin) |  |
+| `\x1b[59;13u` | ctrl-cmd-; (Kitty-Darwin) |  |
+| `\x1b[47;13u` | ctrl-cmd-/ (Kitty-Darwin) |  |
+| `\x1b[46;13u` | ctrl-cmd-. (Kitty-Darwin) |  |
+| `\x1b[2;2~` | shift-insert (rio (0.0.26)-Darwin) |  |
+| `\x1bO2P` | shift-f2 (contour (0.3.12.262)-Darwin) |  |
+| `\x1bO2S` | shift-f4 (contour (0.3.12.262)-Darwin) |  |
