@@ -1752,16 +1752,16 @@ The following is a breakdown of sequences encountered, which were unknown to Tex
 | | shift-delete (urxvt-Linux) | |
 | `\x1b[7$` | shift-home (urxvt-Darwin) |  |
 | | shift-home (urxvt-Linux) | |
-| `\x1b[8$` | shift-end (urxvt-Darwin) |  |
-| | shift-end (urxvt-Linux) | |
-| `\x1b[3^` | ctrl-del (urxvt-Linux) |  |
-| | ctrl-del (urxvt-Darwin) | |
-| `\x1b[7^` | ctrl-home (urxvt-Linux) |  |
-| | ctrl-home (urxvt-Darwin) | |
+| `\x1b[8$` | shift-end (urxvt-Linux) |  |
+| | shift-end (urxvt-Darwin) | |
+| `\x1b[3^` | ctrl-del (urxvt-Darwin) |  |
+| | ctrl-del (urxvt-Linux) | |
+| `\x1b[7^` | ctrl-home (urxvt-Darwin) |  |
+| | ctrl-home (urxvt-Linux) | |
 | `\x1b[8^` | ctrl-end (urxvt-Darwin) |  |
 | | ctrl-end (urxvt-Linux) | |
-| `\x1b[5^` | ctrl-pgup (urxvt-Linux) |  |
-| | ctrl-pgup (urxvt-Darwin) | |
+| `\x1b[5^` | ctrl-pgup (urxvt-Darwin) |  |
+| | ctrl-pgup (urxvt-Linux) | |
 | `\x1b[6^` | ctrl-pgdn (urxvt-Linux) |  |
 | | ctrl-pgdn (urxvt-Darwin) | |
 | `\x1bOm` | shift-minus on the numeric keypad (urxvt-Darwin) | [#3769](https://github.com/Textualize/textual/pull/3769) |
@@ -1772,8 +1772,8 @@ The following is a breakdown of sequences encountered, which were unknown to Tex
 | `\x1bOj` | shift-* on the numeric keypad (urxvt-Darwin) | [#3769](https://github.com/Textualize/textual/pull/3769) |
 | `\x1b[a` | shift-up (urxvt-Darwin) |  |
 | `\x1b[b` | shift-down (urxvt-Darwin) |  |
-| `\x1b[d` | shift-left (urxvt-Darwin) |  |
-| | shift-left (urxvt-Linux) | |
+| `\x1b[d` | shift-left (urxvt-Linux) |  |
+| | shift-left (urxvt-Darwin) | |
 | `\x1b[c` | shift-right (urxvt-Linux) |  |
 | | shift-right (urxvt-Darwin) | |
 | `\x1bOa` | ctrl-up (urxvt-Darwin) |  |
@@ -1795,11 +1795,11 @@ The following is a breakdown of sequences encountered, which were unknown to Tex
 | `\x1b[1;9P11` | I missed where this came from (Kitty-Darwin) |  |
 | `\x1b[167;5u` | This is ctrl-§ (Kitty-Darwin) |  |
 | `\x1b[97;9u` | Not sure how I got this one; It was while I was annotating another key so I think it may have happened while inside the dialog.<br><br>Actually, it can't have been while I was in the dialog, beause it's only when we're in the key recording widget that this is a thing?<br><br>On the third hand... the unknown sequence capture code is in place all the time. Perhaps I should remove it when not in the relevant widget?<br> (Kitty-Darwin) |  |
-| `\x1b[3;13~` | ctrl-cmd-del (Kitty-Darwin) |  |
+| `\x1b[3;13~` | ctrl-cmd-del (Kitty-Darwin) | [#3800](https://github.com/Textualize/textual/pull/3800) |
 | `\x1b[1;13H` | ctrl-cmd-home (Kitty-Darwin) | [#3800](https://github.com/Textualize/textual/pull/3800) |
 | `\x1b[1;13F` | ctrl-cmd-end (Kitty-Darwin) | [#3800](https://github.com/Textualize/textual/pull/3800) |
-| `\x1b[5;13~` | ctrl-cmd-pgup (Kitty-Darwin) |  |
-| `\x1b[6;13~` | ctrl-cmd-pgdn (Kitty-Darwin) |  |
+| `\x1b[5;13~` | ctrl-cmd-pgup (Kitty-Darwin) | [#3800](https://github.com/Textualize/textual/pull/3800) |
+| `\x1b[6;13~` | ctrl-cmd-pgdn (Kitty-Darwin) | [#3800](https://github.com/Textualize/textual/pull/3800) |
 | `\x1b[49;13u` | ctrl-cmd-1 (Kitty-Darwin) | [#3800](https://github.com/Textualize/textual/pull/3800) |
 | `\x1b[50;13u` | ctrl-cmd-2 (Kitty-Darwin) | [#3800](https://github.com/Textualize/textual/pull/3800) |
 | `\x1b[51;13u` | ctrl-cmd-3 (Kitty-Darwin) | [#3800](https://github.com/Textualize/textual/pull/3800) |
